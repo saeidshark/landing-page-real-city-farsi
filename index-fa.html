@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanView - صفحه اصلی</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+    <style>
+        /* ریست کردن استایل ها */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* ناوبری اصلی */
+        .navigation-bar {
+            background-color: rgba(25, 42, 86, 0.9);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navigation-bar.scrolled {
+            background-color: rgba(25, 42, 86, 1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .container-small {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .navigation-items {
+            display: flex;
+            list-style: none;
+        }
+        
+        .navigation-items li {
+            margin-left: 25px;
+        }
+        
+        .navigation-items a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .navigation-items a:hover {
+            color: #4ecca3;
+        }
+        
+        #nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        #nav-toggle .line {
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            margin: 3px 0;
+            transition: all 0.3s;
+        }
+        
+        /* هدر */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+        
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .content-container {
+            text-align: center;
+            color: #fff;
+            z-index: 1;
+            padding: 0 20px;
+        }
+        
+        .content-container h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .content-container h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* بخش های اصلی */
+        .container, .container-large {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .container-large {
+            max-width: 1400px;
+        }
+        
+        .grid-system {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+        
+        .grid-column-small-12 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 15px;
+        }
+        
+        .grid-column-medium-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 15px;
+        }
+        
+        .heading-title {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: #192a56;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .heading-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: #4ecca3;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        /* دکمه ها */
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #4ecca3;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #4ecca3;
+        }
+        
+        .button:hover {
+            background-color: transparent;
+            color: #4ecca3;
+        }
+        
+        .button-outline-blue {
+            background-color: transparent;
+            color: #192a56;
+            border-color: #192a56;
+        }
+        
+        .button-outline-blue:hover {
+            background-color: #192a56;
+            color: #fff;
+        }
+        
+        .button-outline-green {
+            background-color: transparent;
+            color: #4ecca3;
+            border-color: #4ecca3;
+        }
+        
+        .button-outline-green:hover {
+            background-color: #4ecca3;
+            color: #fff;
+        }
+        
+        /* فرم */
+        .connection-form {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: #f8f9fa;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus, .input-group textarea:focus {
+            border-color: #4ecca3;
+            outline: none;
+        }
+        
+        .input-group label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            color: #999;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus + label,
+        .input-group textarea:focus + label,
+        .input-group input:not(:placeholder-shown) + label,
+        .input-group textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 10px;
+            font-size: 12px;
+            background-color: #fff;
+            padding: 0 5px;
+            color: #4ecca3;
+        }
+        
+        /* نقشه */
+        #location-map {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+        
+        /* فوتر */
+        footer {
+            background-color: #192a56;
+            color: #fff;
+            padding: 40px 0;
+        }
+        
+        .flex-display-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .social-media ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .social-media li {
+            margin-left: 15px;
+        }
+        
+        .social-media a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-media a:hover {
+            background-color: #4ecca3;
+            transform: translateY(-3px);
+        }
+        
+        /* کلاس های انیمیشن */
+        .hidden-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .visible-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* رسپانسیو */
+        @media (max-width: 992px) {
+            .content-container h1 {
+                font-size: 3rem;
+            }
+            
+            .content-container h2 {
+                font-size: 1.3rem;
+            }
+            
+            .grid-column-medium-6 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            #nav-toggle {
+                display: flex;
+            }
+            
+            .navigation-items {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(25, 42, 86, 0.95);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: all 0.4s ease;
+            }
+            
+            .navigation-items.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            
+            .navigation-items li {
+                margin: 15px 0;
+            }
+            
+            .content-container h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content-container h2 {
+                font-size: 1.1rem;
+            }
+            
+            .flex-display-between {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .social-media {
+                margin-top: 20px;
+            }
+            
+            .connection-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ناوبری اصلی -->
+    <nav class="navigation-bar" id="navigation">
+        <div class="container-small">
+            <a href="#" class="logo">UrbanView</a>
+            <div id="nav-toggle">
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </div>
+            <ul class="navigation-items">
+                <li><a href="#info">درباره ما</a></li>
+                <li><a href="#booking">رزرواسیون</a></li>
+                <li><a href="#connect">تماس با ما</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- هدر -->
+    <header>
+        <img class="background-image" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="نمای شهر">
+        <div class="content-container hidden-content visible-content animated fadeInDown">
+            <h1><strong>saeid</strong>shark</h1>
+            <h2>یک صفحه لندینگ مدرن و واکنشگرا<br>ساخته شده توسط تیم طراحی وب</h2>
+        </div>
+    </header>
+    
+    <!-- محتوای اصلی -->
+    <main>
+        <div class="container" id="info">
+            <img class="background-image" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="ساختمان های شهر">
+            <div class="grid-system">
+                <div class="grid-column-small-12 grid-column-medium-6 hidden-content" data-effect="fadeInLeft">
+                    <h2 class="heading-title">درباره UrbanView</h2>
+                    <p>UrbanView یک قالب صفحه لندینگ کاملاً واکنشگرا و قابل تنظیم است. تمام عناصر بصری را می توان مستقیماً از طریق HTML تغییر داد، بدون نیاز به تغییر در فایل های استایل.</p>
+                    <p>قالب کامل در پلتفرم ما موجود است و شامل فایل های SASS برای گزینه های سفارشی سازی سریعتر است که برای توسعه دهندگان طراحی شده است.</p>
+                    <p>فایل های JavaScript برای بهبود تعامل کاربر گنجانده شده است، به جز اسکریپت ناوبری، بقیه موارد enhancements اختیاری هستند.</p>
+                </div>
+            </div>
+        </div>
+    
+        <div id="booking" class="container-large text-center hidden-content" data-effect="zoomIn">
+            <h2 class="heading-title">افق های جدید را کشف کنید</h2>
+            <p>UrbanView برای شرکت های مسافرتی و تورهای گردشگری که به دنبال برجسته کردن مقاصد شهری هستند بسیار مناسب است. اگر به یک صفحه لندینگ متمایز با طراحی هنری نیاز دارید که مشتریان را جذب کند، این قالب برای شما ایده آل است. آن را به رایگان از مخزن ما دانلود کنید.</p>
+            <a href="https://example.com/download-template" class="button button-outline-blue" target="_blank">دریافت قالب</a>
+        </div>
+    
+        <div class="container" id="connect">
+            <img class="background-image" src="https://images.unsplash.com/photo-1496449903678-68ddcb189a24?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="چراغ های شهر">
+    
+            <form class="connection-form hidden-content" action="#" method="post" data-effect="fadeInRight">
+                <h2 class="heading-title">با ما در تماس باشید</h2>
+                <div class="grid-system">
+                    <div class="grid-column-small-12 grid-column-medium-6">
+                        <div class="input-group">
+                            <input type="text" name="givenName" required placeholder=" ">
+                            <label for="givenName">نام:</label>
+                        </div>
+                    </div>
+                    <div class="grid-column-small-12 grid-column-medium-6">
+                        <div class="input-group">
+                            <input type="text" name="familyName" required placeholder=" ">
+                            <label for="familyName">نام خانوادگی:</label>
+                        </div>
+                    </div>
+                    <div class="grid-column-small-12">
+                        <div class="input-group">
+                            <input type="text" name="emailAddress" required placeholder=" ">
+                            <label for="emailAddress">ایمیل:</label>
+                        </div>
+                    </div>
+                    <div class="grid-column-small-12">
+                        <div class="input-group">
+                            <textarea name="userMessage" required placeholder=" "></textarea>
+                            <label for="userMessage">پیام:</label>
+                        </div>
+                    </div>
+                </div>
+                <input class="button button-outline-green" type="submit" value="ارسال">
+            </form>
+        </div>
+    
+        <iframe id="location-map" src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d12190.72418774326!2d-74.0060152!3d40.712728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1625152543923!5m2!1sen!2sus" style="border:0" allowfullscreen></iframe>
+    </main>
+    
+    <!-- فوتر -->
+    <footer>
+        <div class="container-small flex-display-between">
+            <small>&copy; حق نشر 2023 برای برند شما.</small>
+    
+            <div class="social-media">
+                <ul>
+                    <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                    <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                    <li><a href="#"><i class="fa fa-snapchat"></i></a></li>
+                    <li><a href="#"><i class="fa fa-instagram"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // عملکرد ناوبری
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButton = document.getElementById('nav-toggle');
+            const navMenu = document.querySelector('.navigation-items');
+            
+            if (toggleButton) {
+                toggleButton.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+
+            // اثر اسکرول برای ناوبری
+            window.addEventListener('scroll', function() {
+                const navElement = document.getElementById('navigation');
+                if (window.scrollY > 50) {
+                    navElement.classList.add('scrolled');
+                } else {
+                    navElement.classList.remove('scrolled');
+                }
+            });
+
+            // انیمیشن در هنگام اسکرول
+            const animatedElements = document.querySelectorAll('.hidden-content');
+            
+            function checkScroll() {
+                animatedElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementPosition < windowHeight - 100) {
+                        element.classList.add('visible-content');
+                        const animationType = element.getAttribute('data-effect');
+                        if (animationType) {
+                            element.classList.add('animated', animationType);
+                        }
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkScroll);
+            checkScroll();
+        });
+    </script>
+</body>
+</html>
